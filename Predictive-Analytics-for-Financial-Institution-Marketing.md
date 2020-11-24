@@ -93,14 +93,29 @@ To find the optimal n component, we need to draw the explained variance ratio cu
 
 ## Clustering
 
+After reducing the dimension to 100 variables, we will use K-means to divide the population into k groups. To find the optimal k groups, the within-cluster sum-of-squares is used to evaluate the group result. Try k from 2 to 20 as charts below.
+
 ![kmeans](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/kmeans.png)
+
+>    According to the elbow method, we should choose 5, the elbow of the curve, as the group number. But the customer rate in 5 clusters do not give us meaningful insight, so we try 17 clusters, the flatting part of the curve, and draw the customer rate in each group as below.
 
 ![17group](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/17group.png)
 
+>    From the chart above, we can find the top 3 target clusters are 9, 11, 12, the top non-customer groups are 14, 16.
+
+The next step is to find the attributes differentiating the target group from the other groups.
+
+>    Group 12 provides us most insights, as we can see the first variable is far higher than the other groups.
+
 ![cluster_center](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/cluster_center.png)
+
+
+>    Since we have done PCA before, we can not directly tell what is the first variable. Therefore, we need to discover the loading of it.
 
 ![loading](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/loading.png)
 
+
+Most of the top loadings are related to transaction activities, so the conclusion of unsupervised learning is that **our target customers are the people who have frequent transaction activities**. 
 
 # Implementation
 # Refinement 
