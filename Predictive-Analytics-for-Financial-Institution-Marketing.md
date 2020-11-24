@@ -9,10 +9,23 @@ Arvato Financial Solutions is a Germany-based company providing B2B financial Se
 ### Customer segment report
  - Question: Which customer attributes are significantly differentiating from the non-customer population?
  - Metrics: **Percent of Customers in the group.** When a group in clustering result has a high percentage of customers, the attribute of this group can represent the customer segment of this company.
+ - Strategy: Unsupervised learning(PCA and K-Means clustering)
+ - Expected Solution: 
+
+> 1.   Divide the population into several groups.
+> 2.   Find the group which is most representative of the customer.
+> 3.   Conclude the common characters of this group. 
 
 ### Marketing prediction analyze 
  - Question: Will a given candidate accept the company's offer through the marketing campaign?
- - Metrics: **Success Rate of Marketing.** The machine learning model needs to improve the success rate compared with random campaigns.
+ - Metrics:   Accuracy will assign an equal cost to false positives and false negatives. If the model predicts all candidates as false, the accuracy will still high if the dataset is highly imbalanced. Therefore, we need to separate false positives and false negatives, which means use precision, Recall, and AUC to show the ability of the classifier to distinguish between classes.
+  
+> 1.   **Precision**: the fraction of relevant instances among the retrieved instances.
+> 2.   **Recall**: the fraction of the total amount of relevant instances that were actually retrieved. 
+> 3.   **AUC**: the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than a random classifier.
+
+ - Strategy: Supervised Machine Learning
+ - Expected Solution: Classifier with high AUC score.
 
 # Data Exploration
 ## Data Introduction 
@@ -160,6 +173,7 @@ According to the doc page of XGBoost, overfitting can be reduced by tunning the 
 # Model Evaluation and Validation
 
 After GridSearchCV helps us pick the best parameter, we will use the best model to fit the dataset and evaluate the model by the confusion matrix.
+
     - precision is the fraction of relevant instances among the retrieved instances.
     - recall is the fraction of the total amount of relevant instances that were actually retrieved. 
 
@@ -167,7 +181,7 @@ After GridSearchCV helps us pick the best parameter, we will use the best model 
 
 (chart and definition from https://en.wikipedia.org/wiki/Precision_and_recall)
 
-The Area Under the Curve (AUC) is also the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than random classifier.
+The Area Under the Curve (AUC) is also the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than a random classifier.
 
 ### In sample test result
 ![in-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/in-sample.png)
