@@ -117,7 +117,63 @@ The next step is to find the attributes differentiating the target group from th
 
 Most of the top loadings are related to transaction activities, so the conclusion of unsupervised learning is that **our target customers are the people who have frequent transaction activities**. 
 
-# Implementation
-# Refinement 
+# Predictive Model Implementation with Supervised Model
+
+Inheriting  PCA with 100 components from the unsupervised learning part, and clean data method from the data wrangling part, the next part of the project is to build a predictive model with supervised learning.
+
+### Handle imbalanced dataset
+
+An imbalanced dataset will highly affect the algorithm, as we can see below our train set only contain 1% positive labels. 
+
+    y_train.mean() # 0.012263757643135075
+
+Therefore we use SMOTE to add neighbor positive labels to achieve half and half in the training set.
+
+    sm = SMOTE(random_state=42)
+    X_train_sm, y_train_sm = sm.fit_resample(X_train, y_train)
+
+Next, apply the pipeline as follows to build the model.
+
+    pipeline = Pipeline([
+        ('scaler', StandardScaler()),
+        ('pca', PCA(n_components=100)),
+        ('clf', XGBClassifier())
+    ])
+
+# Refinement by Hyper-parameter Tunning
+To obtain better performance and reduce overfitting, we perform GridSearchCV() to search for the best estimator.
+
+According to the doc page of XGBoost, overfitting can be reduced by tunning the five parameters below: 
+
+    parameters = {
+        'clf__gamma': [0.7], #[i/10 for i in range(0,10)],
+        'clf__max_depth': [i for i in range(3,7)],
+        'clf__min_child_weight': [i for i in range(1,5)],
+        'clf__subsample': [i/10 for i in range(7,11)],
+        'clf__colsample': [i/10 for i in range(7,11)]
+    }
+
+>   `gamma`,  `max_depth`, `min_child_weight` is to avoid the algorithm evolute to capture too many details.
+
+>   `subsample`,  `colsample` is to add the randomness when building the model.
+
 # Model Evaluation and Validation
+
+After GridSearchCV helps us pick the best parameter, we will use the best model to fit the dataset and evaluate the model by confusion matrix and AUC-score. The Area Under the Curve (AUC) is the measure of the ability of a classifier to distinguish between classes. 
+
+![confusion matrix](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/confusion_matrix.png)
+
+(chart from https://towardsdatascience.com/understanding-confusion-matrix-a9ad42dcfd62)
+
+### In sample test result
+![in-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/in-sample.png)
+
+### In sample test result
+![off-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/off-sample.png)
+
+
 # Reflection and Improvement
+
+As we can see in the evaluation part, the model is still overfitting, even we spend 18 hours to do the hyper-parameter tuning.
+
+The improvement opportunity may be realized by cloud computing, such as AWS. With the faster training speed, we can use RandomSearchCV or even not try other classifiers to obtain better performance.
