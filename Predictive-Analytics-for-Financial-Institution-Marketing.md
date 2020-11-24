@@ -159,11 +159,15 @@ According to the doc page of XGBoost, overfitting can be reduced by tunning the 
 
 # Model Evaluation and Validation
 
-After GridSearchCV helps us pick the best parameter, we will use the best model to fit the dataset and evaluate the model by confusion matrix and AUC-score. The Area Under the Curve (AUC) is the measure of the ability of a classifier to distinguish between classes. 
+After GridSearchCV helps us pick the best parameter, we will use the best model to fit the dataset and evaluate the model by the confusion matrix.
+    - precision is the fraction of relevant instances among the retrieved instances.
+    - recall is the fraction of the total amount of relevant instances that were actually retrieved. 
 
-![confusion matrix](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/confusion_matrix.png)
+![confusion matrix](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/precise-recall.png)
 
-(chart from https://towardsdatascience.com/understanding-confusion-matrix-a9ad42dcfd62)
+(chart and definition from https://en.wikipedia.org/wiki/Precision_and_recall)
+
+The Area Under the Curve (AUC) is also the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than random classifier.
 
 ### In sample test result
 ![in-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/in-sample.png)
