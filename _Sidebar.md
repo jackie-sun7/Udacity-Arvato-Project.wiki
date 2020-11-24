@@ -6,4 +6,4 @@
 
 [Data Preprocessing](https://github.com/jackie-sun7/Udacity-Arvato-Project/wiki/Predictive-Analytics-for-Financial-Institution-Marketing#data-preprocessing)
 
-[Data Visualization](https://github.com/jackie-sun7/Udacity-Arvato-Project/wiki/Predictive-Analytics-for-Financial-Institution-Marketing#data-visualization)
+[Data Visualization with Unsupervised Learning](https://github.com/jackie-sun7/Udacity-Arvato-Project/wiki/Predictive-Analytics-for-Financial-Institution-Marketing/_edit#data-visualization-with-unsupervised-learning)
