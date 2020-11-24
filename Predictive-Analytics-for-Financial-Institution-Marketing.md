@@ -15,6 +15,16 @@ Arvato Financial Solutions is a Germany-based company providing B2B financial Se
  - Metrics: **Success Rate of Marketing.** The machine learning model needs to improve the success rate compared with random campaigns.
 
 # Data Exploration
+## Data Introduction 
+There are four datasets with the same attribute in this project as follows. Two Excel files provide detailed variable definitions.
+
+![date_files](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/data_file.png)
+
+Udacity_AZDIAS_052018.csv and Udacity_CUSTOMERS_052018.csv are for unsupervised learning; AZDIAS are attributes for the general population and CUSTOMERS are attributes for the company customers which contain three more columns for the customer types.
+
+Udacity_MAILOUT_052018_TRAIN.csv and Udacity_MAILOUT_052018_TEST.csv are for supervised learning, which contains labels for whether mail marketing result. 
+
+## Data Shape 
 In the data exploration section, we first check the shape of the dataset as follows, so there are 366 variables in total.
 
     azdias.shape #(891221, 366)
