@@ -77,7 +77,30 @@ The goal of the Data Preprocessing section is to handle two problem mentioned be
     
     azdias.drop(['EXTSEL992', 'KK_KUNDENTYP'], axis=1, inplace = True)
 
-# Data Visualization
+# Data Visualization with Unsupervised Learning 
+## Dimensionality Reduction
+
+After we clean the dataset, we still have more than 300 attributes. The sparsity will have a negative effect on the clustering, so we will utilize PCA algorithm to reduce dimension. 
+
+PCA is affected by scale, so apply StandarScaler before PCA. 
+
+    scaler = StandardScaler()
+    X_norm = scaler.fit_transform(X)
+
+To find the optimal n component, we need to draw the explained variance ratio curve. As we can see in the below chart, 100 components can explain 85% variance. There we select 100 as PCA component number. 
+
+![pca](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/pca.png)
+
+## Clustering
+
+![kmeans](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/kmeans.png)
+
+![17group](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/17group.png)
+
+![cluster_center](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/cluster_center.png)
+
+![loading](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/loading.png)
+
 
 # Implementation
 # Refinement 
