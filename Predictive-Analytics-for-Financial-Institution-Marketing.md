@@ -20,9 +20,9 @@ There are four datasets with the same attribute in this project as follows. Two 
 
 ![date_files](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/data_file.png)
 
-Udacity_AZDIAS_052018.csv and Udacity_CUSTOMERS_052018.csv are for unsupervised learning; AZDIAS are attributes for the general population and CUSTOMERS are attributes for the company customers which contain three more columns for the customer types.
+`Udacity_AZDIAS_052018.csv` and `Udacity_CUSTOMERS_052018.csv` are for unsupervised learning; AZDIAS are attributes for the general population and CUSTOMERS are attributes for the company customers which contain three more columns for the customer types.
 
-Udacity_MAILOUT_052018_TRAIN.csv and Udacity_MAILOUT_052018_TEST.csv are for supervised learning, which contains labels for whether mail marketing result. 
+`Udacity_MAILOUT_052018_TRAIN.csv` and `Udacity_MAILOUT_052018_TEST.csv` are for supervised learning, which contains labels for whether mail marketing result. 
 
 ## Data Shape 
 In the data exploration section, we first check the shape of the dataset as follows, so there are 366 variables in total.
@@ -41,10 +41,20 @@ When reading the dataset, pandas will return a warning message, so need to handl
 ### Missing value in column 
 Another findings when exploring the data is that many columns have the same missing rate, which may be caused by these columns from the same data source or have similar information. The head of the missing rate table is as follows, and we could use this table to fill the missing value in the next step.
 
+![df_missing](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/missing_percent.png)
+
+
 **Last but not least, checking the distribution of each column is also vital to understand the data, `df.describe()` and histograms are useful ways of exploring the data.**
 
+![df_hist](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/histgram.png)
+
+We can find there is a large portion of age type is unknown(-1).
 
 # Data Preprocessing
+The goal of the Data Preprocessing section is to handle two problem mentioned before: **mixed type and missing value**.
+
+### Mixed data type in column
+
     azdias.dtypes[azdias.dtypes==object] # mixed type is read as object
 
     CAMEO_DEU_2015              object
@@ -54,6 +64,19 @@ Another findings when exploring the data is that many columns have the same miss
     EINGEFUEGT_AM               object
     OST_WEST_KZ                 object
     dtype: object
+
+>    From the previous code, we know the columns above are mixed types. After checking the histogram, we can find the reason for the mixed type is that the data is the numerical value, but the missing is filled as 'X' or 'XX', so we convert it to '0'. 
+
+### Missing value in column 
+
+>    The description of the dataset mentions it uses 0 or -1 as `unknown` or `missing`, therefore we follow this pattern to fill missing value as below.
+    
+    azdias.fillna(0, inplace=True)
+
+>    Drop the columns whose missing rate over 50%.
+    
+    azdias.drop(['EXTSEL992', 'KK_KUNDENTYP'], axis=1, inplace = True)
+
 # Data Visualization
 
 # Implementation
