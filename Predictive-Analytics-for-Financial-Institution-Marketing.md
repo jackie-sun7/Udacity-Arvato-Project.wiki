@@ -155,7 +155,7 @@ The next step is to find the attributes differentiating the target group from th
 
 Most of the top loadings are related to transaction activities, so the conclusion of unsupervised learning is that **our target customers are the people who have frequent transaction activities**. 
 
-# Predictive Model Selection with Supervised Model
+# Predictive Model with Supervised Model
 
 Inheriting  PCA with 100 components from the unsupervised learning part, and clean data method from the data wrangling part, the next part of the project is to build a predictive model with supervised learning.
 
@@ -177,48 +177,88 @@ The SMOT treatment helps us get enough positive labels, then we will apply the p
         ('pca', PCA(n_components=100)),
         ('clf', different classifiers)
     ])
-## Model Selection
 
-There are 
+## Model Selection 
+
+We choose three candidate classifiers: **Logistic, Random Forest, and XGBoost**. According to their ROC curve and Auc score to pick the final model(three models are all done hyper-parameter tuuning). The AUC-ROC curves are shown below.
+
+### Logistic
+![logistic](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/logistic.png)
+
+### Random Forest
+![random_forest](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/random_forest.png)
+
+### XGBoost
+![xgboost](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/xgboost.png)
+
+From the chart above, we can see that even though we use SMOT to handle imbalanced datasets, random forest and logistic still can not capture the characteristic of true labels. Therefore we decided to use XGBoost.
+
 # Refinement by Hyper-parameter Tunning
-To obtain better performance and reduce overfitting, we perform GridSearchCV() to search for the best estimator.
+
+### **Complications II**: Overfitting
+
+In the model selection step, we observe overfitting, because our in-sample test performs much better than the off-sample test. To obtain better performance and reduce overfitting, we perform GridSearchCV() to search for the best estimator.
 
 According to the doc page of XGBoost, overfitting can be reduced by tunning the five parameters below: 
 
-    parameters = {
-        'clf__gamma': [0.7], #[i/10 for i in range(0,10)],
-        'clf__max_depth': [i for i in range(3,7)],
-        'clf__min_child_weight': [i for i in range(1,5)],
-        'clf__subsample': [i/10 for i in range(7,11)],
-        'clf__colsample': [i/10 for i in range(7,11)]
-    }
+        parameters = {
+            'clf__gamma': [i/10 for i in range(6,9)],
+            'clf__min_child_weight': [i for i in range(1,3)],
+            'clf__subsample': [i/10 for i in range(7,9)],
+            'clf__colsample': [i/10 for i in range(7,9)]
+        }
 
->   `gamma`,  `max_depth`, `min_child_weight` is to avoid the algorithm evolute to capture too many details.
+>   `gamma`,   `min_child_weight` is to avoid the algorithm evolute to capture too many details.
 
 >   `subsample`,  `colsample` is to add the randomness when building the model.
 
+After the 5 fold cross-validation, the best estimators with mean test AUC score 0.991871, as follow:
+
+    {'clf__colsample': 0.7,
+     'clf__gamma': 0.6,
+     'clf__min_child_weight': 1,
+     'clf__subsample': 0.7}
+
 # Model Evaluation and Validation
 
-After GridSearchCV helps us pick the best parameter, we will use the best model to fit the dataset and evaluate the model by the confusion matrix.
+With the best model and best parameter: we will evaluate our model in in-sample and off-sample tests with 3 matrices.
 
     - precision is the fraction of relevant instances among the retrieved instances.
     - recall is the fraction of the total amount of relevant instances that were actually retrieved. 
+    - AUC is the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than a random classifier.
 
 ![confusion matrix](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/precise-recall.png)
 
 (chart and definition from https://en.wikipedia.org/wiki/Precision_and_recall)
 
-The Area Under the Curve (AUC) is also the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than a random classifier.
+The final result shows below.
 
-### In sample test result
-![in-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/in-sample.png)
+![xgboost](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/xgboost.png)
 
-### In sample test result
-![off-sample](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/off-sample.png)
+# Summary
 
+In the project, we first explore and preprocess the dataset in four steps:
+
+ - 1.Conver mix type to int
+ - 2.Fill missing value
+ - 3.Handle outliers
+ - 4.rop columns lacking variance
+
+Then, we analyze the dataset from two perspectives below:
+
+> 1.   Help the company identify the customer segment by unsupervised learning;
+> 2.   Improve marketing efficiency by supervised learning models.
+
+In the first part, creating customer segments by unsupervised learning, we use PCA to reduce the dataset to 100 variables then divide the population into 17 groups. To research the attributes of the group with high customer rate, we find that **our target customers are the people who have frequent transaction activities**. 
+
+In the second part, building a predictive model by supervised learning, we use SMOT to handle imbalanced datasets, select XGBoost from 3 candidate models and then do hyperparameter tuning from two perspectives to handle overfitting: decrease the deep of the tree and subsampling. The model evaluation use in-sample and off-sample test with ROC-AUC score. 
 
 # Reflection and Improvement
 
-As we can see in the evaluation part, the model is still overfitting, even we spend 18 hours to do the hyper-parameter tuning.
+## Feature Engineering is key to model
 
-The improvement opportunity may be realized by cloud computing, such as AWS. With the faster training speed, we can use RandomSearchCV or even not try other classifiers to obtain better performance.
+The final model is not as desirable as we expected, one of the key reasons is that we do not spend enough time to understand each variable. The definition of some variable is missing in the script, but even with the definition, we need to understand the business logic between the variable and the mail-out campaign.  Just cleaning data and reducing dimension is not enough, there is still much noise information in the dataset and we need to use business knowledge to find it. Therefore, this project needs further work on feature selection and feature engineering. 
+
+## Hyperparameter Tuning needs cloud computing
+
+We did GridSearchCV in the project, but the number of candidate parameters limited by long training time.  Even though spending two days to train the model, we are still not sure whether the optimal parameter is one of our candidates. For this reason, cloud computing will empower the speed of training the model, which will increase the number of parameters been tested, or using able to RandomSearchCV() to find the optimal parameter from a larger candidate parameter set.
