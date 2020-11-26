@@ -179,16 +179,29 @@ The SMOT treatment helps us get enough positive labels, then we will apply the p
     ])
 
 ## Model Selection 
+### Choose Algorithm
+**The trade-off between accuracy and interpretability**
 
-We choose three candidate classifiers: **Logistic, Random Forest, and XGBoost**. According to their ROC curve and Auc score to pick the final model(three models are all done hyper-parameter tuuning). The AUC-ROC curves are shown below.
+A highly flexible algorithm model will give us higher accuracy but at the cost of difficulty to understand how any individual variable is associated with the response(e.g. Neural Network), so we need to know the what is the goal of the project and who will be the model user.
 
-### Logistic
+Understanding the customer segment is one of the goals of the project, which requires the analysis of the relationship between any individual variable and the response. Moreover, the model-user will be the analyst in the marketing department in the Financial Institution, so to help them understand why we choose these groups of people as the target is also vital for this prject. For these two reasons, we decide to choose algorithms that are **interpretable**.
+
+The first candidate is the most simple linear classifier: Logistic Classsifier. The model will give each variable weight of the response, which is easy to explain the relationship between each independent variable and the dependent variable. The l1 and l2 penalty is also a powerful tool to handle overfitting with many independent variables. 
+
+However, the low variance/high bias feature of Logistic Classifier may cause the algorithm hard to capture the relationship with so many independent variables, so we will try a more accurate way: a tree-based model. The tree-based model is also easy to interpret by feature importance. To deal with overfitting, we will choose one bagging algorithm, random forest, and one boosting algorithm, XGBoost.
+
+Therefore, we will train three interpretable algorithms with over-fitting solutions: **Logistic, Random Forest, and XGBoost**.
+
+### Compare Performance Between Candidate Algorithm 
+We choose three candidate classifiers: **Logistic, Random Forest, and XGBoost**. According to their ROC curve and Auc score to pick the final model(three models are all done hyper-parameter tuning). The AUC-ROC curves are shown below.
+
+#### Logistic
 ![logistic](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/logistic.png)
 
-### Random Forest
+#### Random Forest
 ![random_forest](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/random_forest.png)
 
-### XGBoost
+#### XGBoost
 ![xgboost](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/xgboost.png)
 
 From the chart above, we can see that even though we use SMOT to handle imbalanced datasets, random forest and logistic still can not capture the characteristic of true labels. Therefore we decided to use XGBoost.
@@ -224,7 +237,9 @@ After the 5 fold cross-validation, the best estimators with mean test AUC score 
 With the best model and best parameter: we will evaluate our model in in-sample and off-sample tests with 3 matrices.
 
     - precision is the fraction of relevant instances among the retrieved instances.
+        - precision = tp / (tp + fp)
     - recall is the fraction of the total amount of relevant instances that were actually retrieved. 
+        - recall = tp / (tp + fn)
     - AUC is the measure of the ability of a classifier to distinguish between classes when the number is greater than 50%, which means the model is better than a random classifier.
 
 ![confusion matrix](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/precise-recall.png)
@@ -234,6 +249,19 @@ With the best model and best parameter: we will evaluate our model in in-sample 
 The final result shows below.
 
 ![xgboost](https://github.com/jackie-sun7/Udacity-Arvato-Project/blob/master/snapshot/xgboost.png)
+
+### Real-World Context of Results
+
+The off-sample test tells us the predictability of the model:
+ 
+>    Accuracy 94% means the model gives 6 times wrong answer out of 100 times prediction.
+
+>    Precisions 1.775% means only 1.775% of people who receive the mail will accept the marketing offer;
+
+>    Recall 6.7% means we only send out mails to 6.7% of people who will accept the offer if they receive the offer.
+
+Therefore, from Precisions and Recall, we can see 98.225% of the mail we send will not get a response, and we lost the 95.3% opportunity to contact the potential customer. So the final model is not as desirable as we expected, we will discuss the reflection and improvement in the last session.
+
 
 # Summary
 
